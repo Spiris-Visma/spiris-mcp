@@ -99,19 +99,22 @@ Below are specific instructions for the most common platforms. If your platform 
 
 ### Claude
 
-Custom connectors are supported on Claude Free, Pro, Max, Team and Enterprise. On the Free plan you can add one custom connector.
+Custom connectors are supported on Claude Free, Pro, Max, Ultra, Team and Enterprise. On the Free plan you can add one custom connector. Add Spiris on the web or in the desktop app; it is then also available in the Claude iOS and Android apps.
 
-#### On Free, Pro or Max
+#### On Free, Pro, Max or Ultra
 
 1. Go to **Customize → Connectors**, click **+ Add** and choose **Add custom connector**
-2. Enter name `Spiris` and URL `https://mcp.spiris.se/mcp`, then click **Add**
-3. Complete the Spiris login
-4. In a conversation, click **+** at the bottom left, choose **Connectors** and switch on Spiris
+2. Enter name `Spiris` and URL `https://mcp.spiris.se/mcp`, then click **Continue**
+3. Keep the sign-in settings Claude detects and click **Add**
+4. If Spiris shows **Connect**, click it and complete the Spiris login
+5. In a conversation, click **+** at the bottom left, choose **Connectors** and switch on Spiris
 
 #### On Team or Enterprise
 
 1. An Owner adds the connector under **Organization settings → Connectors → Add → Custom → Web**, with name `Spiris` and URL `https://mcp.spiris.se/mcp`
 2. Each member then goes to **Customize → Connectors**, finds Spiris and clicks **Connect**
+
+To have Claude ask before it changes anything, open Spiris under **Customize → Connectors** and set its tools to **Needs approval** (the options are **Always allow**, **Needs approval** and **Blocked**). On Team and Enterprise, Owners set this for the whole organization on the connector's **Tools** tab.
 
 #### Claude Code
 
@@ -119,39 +122,55 @@ Custom connectors are supported on Claude Free, Pro, Max, Team and Enterprise. O
 claude mcp add --transport http --scope user spiris https://mcp.spiris.se/mcp
 ```
 
-`--scope user` makes Spiris available in all your projects. Leave it out to add Spiris to the current project only. Then run `/mcp` inside Claude Code to complete the OAuth login in the browser.
+`--scope user` makes Spiris available in all your projects. Leave it out to add Spiris to the current project only. Then run `/mcp` inside Claude Code, select `spiris` and choose **Authenticate** to complete the login in the browser.
+
+If you have already added Spiris as a connector on claude.ai, it shows up in Claude Code automatically when you're logged in with the same account.
 
 ### ChatGPT
 
-Full MCP support, including actions that create or change data, is available on ChatGPT Business, Enterprise and Edu. On Plus and Pro, custom MCP connectors may be limited to read-only use – check what your plan supports.
+Add Spiris in ChatGPT on the web – custom MCP servers can't be added from the mobile app. Developer mode is no longer needed.
 
-1. **Business, Enterprise or Edu:** a workspace admin must first allow custom MCP connectors (developer mode) under **Workspace Settings → Permissions & Roles → Connected Data**
-2. Go to **[chatgpt.com/plugins](https://chatgpt.com/plugins)**, click **+** and choose **Add custom MCP server**
-3. Name: `Spiris` · Server URL: `https://mcp.spiris.se/mcp` · Authentication: `OAuth`
-4. ChatGPT warns that the server hasn't been reviewed by OpenAI. Select **I understand and want to continue**, then **Create as a plugin**
-5. Complete the Spiris login. In a conversation, type `@` in the prompt box and choose Spiris
+* **Business, Enterprise and Edu:** full support, including actions that create or change data. On Business, only workspace owners and admins can add Spiris. On Enterprise and Edu, admins can also give other roles the **Create plugins with MCPs** permission under **Workspace settings → Permissions & roles**.
+* **Pro:** read-only. The AI can look things up in Spiris but not create or change anything.
+* **Free, Go and Plus:** custom MCP servers aren't available.
 
-ChatGPT asks you to confirm before it runs tools that create or change data.
+#### Add Spiris
+
+1. Open **[Plugins](https://chatgpt.com/plugins)**, click **+** and choose **Add custom MCP server**
+2. Name: `Spiris` · under **Connection**, Server URL: `https://mcp.spiris.se/mcp` · Authentication: `OAuth`
+3. Review the risk warning, tick **I understand and want to continue** and click **Create as a plugin**
+4. Install the plugin and complete the Spiris login
+5. Start a new conversation, type `@` in the prompt box and choose Spiris
+
+#### Share it with your workspace (Business, Enterprise and Edu)
+
+A new workspace plugin is private. To let colleagues use it, open Spiris under **Plugins**, click **•••** → **Share plugin**, choose who has access (for example **Anyone in this workspace with the link** or **Visible in workspace directory**) and click **Save**. Each member then installs Spiris from **Plugins** and logs in with their own Spiris account.
+
+ChatGPT asks you to confirm before it runs tools that create or change data. OpenAI changes these menus often – if something looks different, see OpenAI's guide [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 
 ### VS Code
 
-MCP servers are supported in VS Code with GitHub Copilot.
+MCP servers are supported in VS Code with GitHub Copilot. On Copilot Business and Enterprise, an organization admin must first turn on the **MCP servers in Copilot** policy, which is off by default.
 
-1. Create or open `.vscode/mcp.json` in your workspace
-2. Add Spiris as an HTTP server:
+1. Open the Command Palette and run **MCP: Add Server**
+2. Choose **HTTP**, enter `https://mcp.spiris.se/mcp` and name the server `spiris`
+3. Choose **Global → Copilot Global** to make Spiris available in all your workspaces
+4. Accept the trust prompt if one appears, then choose **Authenticate** when VS Code offers it and complete the Spiris login in your browser
 
-   ```json
-   {
-     "servers": {
-       "spiris": {
-         "type": "http",
-         "url": "https://mcp.spiris.se/mcp"
-       }
-     }
-   }
-   ```
+To add it by hand instead, put this in `~/.copilot/mcp-config.json`, or in `.mcp.json` at the root of a project to share it with your team:
 
-3. Save the file and complete the Spiris login when VS Code asks you to
+```json
+{
+  "mcpServers": {
+    "spiris": {
+      "type": "http",
+      "url": "https://mcp.spiris.se/mcp"
+    }
+  }
+}
+```
+
+The older `.vscode/mcp.json` format still works for now, but VS Code has deprecated it.
 
 ***
 

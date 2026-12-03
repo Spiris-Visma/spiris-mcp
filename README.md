@@ -6,8 +6,7 @@ In this first phase, Spiris MCP works against **Bookkeeping & Invoicing**. More 
 
 This repository hosts the public release notes. The server is hosted by Spiris — there is nothing to install or run.
 
-> **Early access.** Spiris MCP is in beta. It works, but the feature set is limited and things will change as we learn. Expect rough edges, and don't be surprised if something doesn't behave as expected. If you run into issues or find something missing – we want to know.
-
+> **Out of beta.** Since 1 December 2026 Spiris MCP is out of beta and included in **Spiris Integration**. Did you use the beta? See [Coming from the beta](#coming-from-the-beta).
 
 ***
 
@@ -44,7 +43,7 @@ Once connected, you can use your AI to work with **Bookkeeping & Invoicing**. In
 * **Voucher drafts** – draft a journal entry for your review, search and update drafts, and convert an approved draft to a booked voucher
 * **Accounts** – browse, create and update the chart of accounts and account types; check balances at a given date
 * **Financial reports** – balance sheet and income statement, with prior-year comparison
-* **Bank transactions** – view matched and unmatched bank transactions
+* **Bank transactions** – view matched and unmatched bank transactions, and match unmatched ones against an existing voucher, a new voucher or an open customer or supplier invoice
 * **Company summary** – multi-year overview of the company's financial health
 
 **Other**
@@ -56,6 +55,8 @@ Once connected, you can use your AI to work with **Bookkeeping & Invoicing**. In
 
 **A note on drafts:** creating an invoice or voucher directly posts it to your accounts immediately. The draft tools exist so the AI can prepare something for you to look at first – nothing is booked until you approve the conversion.
 
+**Tool names:** in your AI tool, the Bookkeeping & Invoicing tools are prefixed `bf__` (for example `bf__spiris_list_invoices`) and shared tools are prefixed `common__` (for example `common__submit_feedback`). AI tools that show tool titles show a readable name instead, such as "List customer invoices".
+
 We're continuously improving existing tools and adding new ones based on what users need.
 
 ***
@@ -64,18 +65,22 @@ We're continuously improving existing tools and adding new ones based on what us
 
 To use Spiris MCP you need two things:
 
-1. **A Spiris subscription** – you need to be a customer of ours.
+1. **A Spiris subscription with Spiris Integration** – Spiris Integration is included in Skala, Växa and Lyfta, and can be added to other subscriptions. See [Pricing](#pricing).
 2. **An AI platform that supports MCP** – your own account or subscription with an AI platform that has MCP connectors enabled (for example Claude or ChatGPT).
 
 ## Activate the service
 
 Getting Spiris MCP ready takes three steps:
 
-1. In **My Services**, under **[Manage subscriptions](https://vismaonline.com/subscriptions)**, add the **MCP – Beta** service. This makes it available to the company, but doesn't give anyone access yet.
-2. Under **[Manage users](https://vismaonline.com/users)**, switch it on for each user who should be able to connect – including yourself.
-3. On the **Home** page, open **MCP – Beta** and click **Accept terms and conditions**.
+1. In **My Services**, under **[Manage subscriptions](https://vismaonline.com/subscriptions)**, add **Spiris Integration** if your subscription doesn't already include it. This makes it available to the company, but doesn't give anyone access yet.
+2. Under **[Manage users](https://vismaonline.com/users)**, add **Spiris MCP** for each user who should be able to connect – including yourself.
+3. On the **Home** page, open **Spiris MCP** and click **Accept terms and conditions**.
 
-Steps 1 and 2 require the **Administrator** role.
+Steps 1 and 2 require the **Administrator** role. As an accounting firm, you add Spiris Integration for your clients in Byråstöd.
+
+### Coming from the beta
+
+The beta stopped working on 1 December 2026. To keep using Spiris MCP, add Spiris Integration if you don't already have it, then add **Spiris MCP** again for each user under **Manage users** – even if you already have Spiris Integration.
 
 ***
 
@@ -154,7 +159,7 @@ MCP servers are supported in VS Code with GitHub Copilot.
 
 When you connect, you log in with OAuth via Spiris. The AI never sees your password – it receives a time-limited access token tied to your user account. When it expires, you'll be prompted to log in again.
 
-Each connection works in one company – the one you choose when you log in. To work in another company, disconnect Spiris in your AI tool, connect again and choose the other company.
+Each connection works in one company – the one you choose when you log in. To work in another company, disconnect Spiris in your AI tool, connect again and choose the other company. Support for working in several companies in one connection is on its way.
 
 ***
 
@@ -169,7 +174,7 @@ When you ask an AI to look something up or take an action in Spiris, that data t
 
 **Our recommendation:** If you're handling financial data on behalf of clients – for example as an accountant – or if your company policy requires data to stay within defined boundaries, use a business plan with your AI provider. Always verify the current terms directly with your AI provider, as policies can change.
 
-On Spiris's side: Spiris MCP runs within the EU, and we process data as we do with the rest of our product, in accordance with our privacy policy. We do not store your AI conversations – we see API calls the same way we see all other API calls to our platform. Once data is part of a conversation, your AI provider's terms apply, including where they store it.
+On Spiris's side: Spiris MCP runs and stores data within the EU, and we process data as we do with the rest of our product, in accordance with our privacy policy. We do not store your AI conversations – we see API calls the same way we see all other API calls to our platform. Once data is part of a conversation, your AI provider's terms apply, including where they store it.
 
 ***
 
@@ -183,9 +188,12 @@ Responsibility for the accuracy of your accounts lies with you, as it always has
 
 ## Pricing
 
-**Price per month: Free** _(beta)_
+Spiris MCP is included in **Spiris Integration** at no extra cost.
 
-Spiris MCP is free to use while we're in beta.
+* **Skala, Växa and Lyfta:** Spiris Integration is included.
+* **Starta, Driva and older subscriptions:** add Spiris Integration for SEK 119 per month and company, excluding VAT.
+
+The API and MCP are included in the same price, with no cost per call. Your AI platform is paid separately, according to your plan there. Read more about [Spiris Integration](https://www.spiris.se/integrationer) (in Swedish).
 
 ***
 
@@ -199,8 +207,8 @@ Release notes are published as [GitHub Releases](https://github.com/Spiris-Visma
 
 We're building this based on what we hear. Found something that doesn't work, or missing a tool that should exist? Reach out – it directly shapes what comes next.
 
-The fastest way is directly from your AI: the MCP server has a built-in `submit_feedback` tool. Just tell the AI you want to send feedback to the Spiris development team, and it handles the rest – no forms, no copy-pasting.
+The fastest way is directly from your AI: the MCP server has a built-in `common__submit_feedback` tool. Just tell the AI you want to send feedback to the Spiris development team, and it handles the rest – no forms, no copy-pasting.
 
-While Spiris MCP is in beta we don't offer support through our normal support channels. We do, however, actively monitor everything that comes in through `submit_feedback` and use it to fix issues and prioritise improvements.
+We actively monitor everything that comes in through `common__submit_feedback` and use it to fix issues and prioritise improvements.
 
 ***
